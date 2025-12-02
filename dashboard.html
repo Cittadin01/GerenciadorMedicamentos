@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel - Gerenciador de Medicamentos</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <div class="container header-container">
+            <h1 id="welcomeMessage">Bem-vindo(a)!</h1>
+            <button id="logoutButton" class="btn btn-secondary">Sair</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <nav class="mini-menu">
+            <button id="btnAgenda" class="btn-menu active">Minha Agenda</button>
+            <button id="btnMedicamentos" class="btn-menu">Meus Medicamentos</button>
+            <button id="btnPerfil" class="btn-menu">Meu Perfil</button>
+        </nav>
+
+        <section id="agendaSection">
+            <h2>Minha Agenda de Medicamentos</h2>
+            <div id="areaSelecaoPaciente"
+                style="display: none; background: #e9ecef; padding: 10px; margin-bottom: 15px; border-radius: 5px;">
+                <label for="selectPaciente" style="font-weight: bold;">Visualizar agenda de:</label>
+                <select id="selectPaciente" style="padding: 5px; border-radius: 4px;">
+                </select>
+            </div>
+            <div style="text-align: right; margin-bottom: 10px;">
+                <button id="btnLimparAgenda" class="btn" style="background-color: #dc3545; width: auto;">
+                    🗑️ Limpar Toda Agenda
+                </button>
+            </div>
+            <div class="calendar-controls">
+                <h3>Visualização Mensal</h3>
+            </div>
+            <div id="calendar" class="calendar-grid">
+            </div>
+        </section>
+
+        <section id="medicamentosSection" style="display:none;">
+            <h2>Meus Medicamentos</h2>
+            <div class="card">
+                <h3>Cadastrar Novo Medicamento</h3>
+                <form id="medicamentoForm">
+                    <div class="form-group">
+                        <label for="nomeMedicamento">Nome do Medicamento</label>
+                        <input type="text" id="nomeMedicamento" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="dosagem">Dosagem (ex: 500mg, 1 pílula)</label>
+                        <input type="text" id="dosagem" required>
+                    </div>
+                    <button type="submit" class="btn">Salvar Medicamento</button>
+                </form>
+            </div>
+            <div class="card">
+                <h3>Medicamentos Cadastrados</h3>
+                <ul id="listaMedicamentos">
+                </ul>
+            </div>
+        </section>
+
+        <section id="perfilSection" style="display:none;">
+            <h2>Meu Perfil</h2>
+            <div id="perfilInfo" class="card">
+            </div>
+        </section>
+    </main>
+
+    <div id="eventoModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Agendar Medicamento</h2>
+            <form id="eventoForm">
+                <input type="hidden" id="eventDate">
+                <div class="form-group">
+                    <label for="eventTime">Horário</label>
+                    <input type="time" id="eventTime" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventMedicamento">Medicamento</label>
+                    <select id="eventMedicamento" required>
+                    </select>
+                </div>
+                <div class="form-group form-check">
+                    <input type="checkbox" id="repeatDaily">
+                    <label for="repeatDaily">Repetir este agendamento todos os dias</label>
+                </div>
+                <button type="submit" class="btn">Salvar Agendamento</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>
